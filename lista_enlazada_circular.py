@@ -23,7 +23,10 @@ class ListaCircular(Generic[T]):
         actual: NodoCircular[T] = self.cabeza
 
         while actual.siguiente != self.cabeza:
-            actual = actual.siguiente  # type: ignore
+            # Estoy seguro que en este punto actual no es None
+            assert actual.siguiente is not None
+
+            actual = actual.siguiente
 
         actual.siguiente = nuevo
         nuevo.siguiente = self.cabeza
@@ -37,7 +40,11 @@ class ListaCircular(Generic[T]):
 
         while True:
             print(actual.dato, end="->")
-            actual = actual.siguiente  # type:ignore
+
+            # Estoy seguro que en este punto actual no es None
+            assert actual.siguiente is not None
+
+            actual = actual.siguiente
 
             if actual == self.cabeza:
                 break
